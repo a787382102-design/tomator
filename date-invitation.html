@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff6f7" />
+  <title>给小林老师的一份邀请</title>
+  <style>
+    :root{--rose:#eb4f77;--ink:#30232a;--muted:#8d6a74;--paper:rgba(255,255,255,.76)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(circle at 10% 13%,#ffe0e8 0,transparent 25%),radial-gradient(circle at 90% 86%,#ffdfec 0,transparent 29%),linear-gradient(135deg,#fff8f5,#fff1f4)}
+    body:before,body:after{content:"";position:fixed;width:250px;height:250px;border-radius:50%;border:1px solid rgba(235,79,119,.1);pointer-events:none}body:before{left:-125px;bottom:-112px}body:after{right:-105px;top:-116px}
+    main{min-height:100vh;display:grid;place-items:center;padding:20px}.card{position:relative;width:min(100%,500px);min-height:600px;overflow:hidden;padding:33px 30px 40px;border:1px solid rgba(255,255,255,.88);border-radius:32px;background:var(--paper);box-shadow:0 25px 70px rgba(174,77,104,.18);backdrop-filter:blur(18px)}
+    .progress{display:flex;align-items:center;justify-content:center;gap:7px;height:18px}.dot{width:6px;height:6px;border-radius:99px;background:#ecc7d0;transition:.3s}.dot.on{width:22px;background:var(--rose)}.scene{display:none;min-height:505px;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:enter .5s ease both}.scene.active{display:flex}.icon{display:grid;place-items:center;width:75px;height:75px;margin-bottom:25px;border-radius:25px;background:#fff0f3;font-size:35px;box-shadow:inset 0 0 0 1px rgba(235,79,119,.08);animation:float 3s ease-in-out infinite}
+    h1,h2{margin:0;font-family:Georgia,"Songti SC",serif;font-weight:700;line-height:1.42}h1{font-size:clamp(29px,7.8vw,39px)}h2{font-size:clamp(27px,7.2vw,35px)}p{margin:15px 0 0;font-size:17px;line-height:2;letter-spacing:.025em}.soft{color:var(--muted);font-size:14px}.arrow{color:var(--rose);font-size:24px;margin:23px 0 -2px}
+    button{border:0;min-width:212px;padding:15px 22px;border-radius:99px;color:white;background:var(--rose);box-shadow:0 10px 20px rgba(235,79,119,.25);font:600 16px/1 "Microsoft YaHei",sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}button:hover{transform:translateY(-2px);box-shadow:0 14px 24px rgba(235,79,119,.32)}button:active{transform:translateY(1px)}.next{margin-top:30px}.choices{position:relative;display:flex;flex-direction:column;align-items:center;gap:13px;width:100%;min-height:138px;margin-top:29px}.secondary{background:#fff;color:#9c6573;box-shadow:0 7px 18px rgba(105,68,79,.12)}#maybe{position:relative}.hint{min-height:44px;margin-top:11px;color:#aa7580;font-size:14px;line-height:1.7;opacity:0;transition:opacity .3s}.hint.show{opacity:1}.tiny-heart{margin-top:16px;color:#ee8ca5;letter-spacing:6px}.schedule{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:25px 0 5px}.pill{padding:12px 7px;border:1px solid #f5d7df;border-radius:17px;background:#fff9fa;color:#704b55;font-size:14px}.sign{margin-top:33px;color:#89616b;font-family:Georgia,"Songti SC",serif;font-size:15px}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}.heart{position:absolute;top:-15vh;animation:fall var(--d) linear forwards;filter:drop-shadow(0 3px 3px rgba(200,40,75,.16))}
+    @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-7px) rotate(5deg)}}@keyframes fall{to{transform:translate(var(--x),120vh) rotate(500deg);opacity:.1}}
+    @media(max-width:390px){.card{min-height:560px;padding:25px 22px}.scene{min-height:470px}.icon{width:66px;height:66px;margin-bottom:18px}p{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <main><section class="card" aria-live="polite">
+    <div class="progress" aria-hidden="true"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+    <div id="s1" class="scene active"><div class="icon">💬</div><h1>Hi，小林老师 👋</h1><p>有件小事，<br>想认真问问你。</p><div class="arrow">↓</div><button class="next" data-go="s2">继续</button></div>
+    <div id="s2" class="scene"><div class="icon">🌷</div><p class="soft">一份藏了很久的小心意</p><p>最近一直觉得，<br>如果能和你一起吃顿饭、<br>散散步、聊聊天，</p><p>应该会是一件很开心的事情。</p><button class="next" data-go="s3">我想听下去</button></div>
+    <div id="s3" class="scene"><div class="icon">💌</div><h2>小林老师，<br>你愿意和我约一次会吗？</h2><div class="choices"><button id="yes">❤️ 愿意</button><button id="maybe" class="secondary">🤍 我再想想</button></div><div id="hint" class="hint">唔…这个选项好像有点害羞。<br>不过没关系，我等你慢慢想～</div></div>
+    <div id="s4" class="scene"><div class="icon">🎉</div><h1>太开心啦！</h1><p>期待和小林老师见面～</p><div class="schedule"><div class="pill">🍽️ 一起吃顿饭</div><div class="pill">🚶 散散步聊聊天</div><div class="pill">🗓️ 时间一起选</div><div class="pill">📍 地点一起定</div></div><p class="soft">剩下的美好，就见面再说吧 ❤️</p><div class="sign">—— 来自一个期待见到你的人。</div></div>
+  </section></main>
+  <script>
+    const scenes=[...document.querySelectorAll('.scene')],dots=[...document.querySelectorAll('.dot')];
+    function show(id){scenes.forEach(s=>s.classList.toggle('active',s.id===id));dots.forEach((d,i)=>d.classList.toggle('on',i===Number(id[1])-1));}
+    document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+    const maybe=document.getElementById('maybe'),yes=document.getElementById('yes'),hint=document.getElementById('hint');let escapes=0;
+    function dodge(){escapes++;hint.classList.add('show'); const x=(Math.random()>.5?1:-1)*(46+Math.random()*68),y=-8-Math.random()*17; maybe.style.transform=`translate(${x}px,${y}px)`; if(escapes===1) maybe.textContent='🤍 真的再想想'; if(escapes===2) maybe.textContent='🤍 先别急嘛'; if(escapes>=3){maybe.textContent='❤️ 那就答应你吧';maybe.classList.remove('secondary');maybe.style.color='white';maybe.style.background='var(--rose)';maybe.style.transform='translate(0,0)';maybe.onclick=celebrate;maybe.onmouseenter=null;}}
+    maybe.addEventListener('mouseenter',dodge);maybe.addEventListener('click',()=>{if(escapes<3)dodge()});
+    yes.onclick=celebrate;function celebrate(){show('s4');for(let i=0;i<100;i++){let h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.18?'❤':'♥';h.style.left=Math.random()*100+'vw';h.style.fontSize=16+Math.random()*27+'px';h.style.color=['#eb4f77','#ff83a5','#f8acc0','#d83a65'][Math.floor(Math.random()*4)];h.style.setProperty('--d',2.8+Math.random()*3+'s');h.style.setProperty('--x',-20+Math.random()*40+'vw');document.getElementById('confetti').append(h);setTimeout(()=>h.remove(),6500)}}
+  </script>
+</body>
+</html>
